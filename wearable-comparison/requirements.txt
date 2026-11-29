@@ -1,0 +1,7 @@
+# Simulation code in monitoreo_aal/ (sim_aal, ris_vlc, shadow_sensing,
+# modelo_aal, evaluacion_aal, case_studies, wearable_comparison).
+# Tested with Python 3.13, numpy 2.5.3, torch 2.15.0 and matplotlib 3.11.2.
+# Install with:  pip install -r requirements.txt
+numpy>=1.24
+torch>=2.0
+matplotlib>=3.7

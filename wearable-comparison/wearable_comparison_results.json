@@ -1,0 +1,271 @@
+{
+ "ir_parameters": {
+  "led_power_w": 0.44,
+  "led_semiangle_deg": 60.0,
+  "rx_fov_deg": 50.0,
+  "rx_refractive_index": 1.5,
+  "rx_area_m2": 7.1e-06,
+  "rx_position": [
+   2.5,
+   2.5,
+   3.0
+  ],
+  "apd_gain": 10.0,
+  "responsivity_a_w": 0.4,
+  "temperature_k": 290.0,
+  "load_resistor_ohm": 50.0,
+  "bandwidth_hz": 100000000.0,
+  "target_ber": 0.0038,
+  "ue_height_standing_m": 1.25,
+  "ue_height_sitting_m": 0.75,
+  "ue_user_distance_m": 0.3,
+  "elevation_mean_deg": 29.78,
+  "elevation_std_deg": 7.87,
+  "seed": 7000,
+  "noise_var_a2": 3.20310568e-14,
+  "snr_min_db": 8.528084694614336
+ },
+ "episodes": {
+  "train": 160,
+  "val": 40,
+  "calibration": 40,
+  "test_normal": 40,
+  "test_anomaly": 40
+ },
+ "p_absence": [
+  0.0,
+  0.1,
+  0.2,
+  0.3,
+  0.5
+ ],
+ "wearable_model": "fresh_reports",
+ "alert_suspended_pct": 74.07222222222222,
+ "uplink": {
+  "normal": {
+   "no_report_pct": 54.98888888888889,
+   "mean_outage_s": 2.9813253012048193,
+   "max_outage_s": 15.3
+  },
+  "fall_after_event": {
+   "no_report_pct": 59.67078189300411,
+   "mean_outage_s": 38.83928571428572,
+   "max_outage_s": 62.400000000000006
+  },
+  "prolonged_stop_after_event": {
+   "no_report_pct": 1.770472895040369,
+   "mean_outage_s": 0.3886075949367089,
+   "max_outage_s": 22.8
+  },
+  "wandering_after_event": {
+   "no_report_pct": 29.470917609416063,
+   "mean_outage_s": 0.9276978417266188,
+   "max_outage_s": 13.600000000000001
+  },
+  "slow_gait_after_event": {
+   "no_report_pct": 47.58131545409209,
+   "mean_outage_s": 3.5048979591836735,
+   "max_outage_s": 17.3
+  },
+  "normal_snr_db_median_when_received": 24.1605616725801
+ },
+ "alert": {
+  "shadow": {
+   "cnn_gru": {
+    "threshold": 0.300529081619815,
+    "false_alarms_per_hour": 1.9837260988556829,
+    "fall": {
+     "detection": 0.925,
+     "median_delay_s": 1.8
+    },
+    "prolonged_stop": {
+     "detection": 0.775,
+     "median_delay_s": 1.5
+    },
+    "wandering": {
+     "detection": 0.85,
+     "median_delay_s": 2.8000000000000003
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   },
+   "rule": {
+    "threshold": 3.0,
+    "false_alarms_per_hour": 0.0,
+    "fall": {
+     "detection": 0.9,
+     "median_delay_s": 4.800000000000001
+    },
+    "prolonged_stop": {
+     "detection": 1.0,
+     "median_delay_s": 4.3
+    },
+    "wandering": {
+     "detection": 0.0,
+     "median_delay_s": null
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   }
+  },
+  "wearable": {
+   "cnn_gru": {
+    "threshold": 0.3133690830846491,
+    "false_alarms_per_hour": 0.6612420329518942,
+    "fall": {
+     "detection": 0.25,
+     "median_delay_s": 2.0
+    },
+    "prolonged_stop": {
+     "detection": 0.325,
+     "median_delay_s": 1.6
+    },
+    "wandering": {
+     "detection": 0.425,
+     "median_delay_s": 3.3000000000000003
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   },
+   "cnn_gru_unmasked": {
+    "threshold": 0.7181976951247537,
+    "false_alarms_per_hour": 0.9918630494278414,
+    "fall": {
+     "detection": 0.0,
+     "median_delay_s": null
+    },
+    "prolonged_stop": {
+     "detection": 0.0,
+     "median_delay_s": null
+    },
+    "wandering": {
+     "detection": 0.025,
+     "median_delay_s": 9.3
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   },
+   "height": {
+    "threshold": 1.0,
+    "false_alarms_per_hour": 0.0,
+    "fall": {
+     "detection": 0.825,
+     "median_delay_s": 1.2000000000000002
+    },
+    "prolonged_stop": {
+     "detection": 0.0,
+     "median_delay_s": null
+    },
+    "wandering": {
+     "detection": 0.0,
+     "median_delay_s": null
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   },
+   "combined": {
+    "threshold": 1.0,
+    "false_alarms_per_hour": 0.6612420329518942,
+    "fall": {
+     "detection": 0.825,
+     "median_delay_s": 1.2000000000000002
+    },
+    "prolonged_stop": {
+     "detection": 0.325,
+     "median_delay_s": 1.6
+    },
+    "wandering": {
+     "detection": 0.425,
+     "median_delay_s": 3.3000000000000003
+    },
+    "slow_gait": {
+     "detection": 0.0,
+     "median_delay_s": null
+    }
+   }
+  }
+ },
+ "detection_with_absence": {
+  "0.0": {
+   "shadow": {
+    "fall": 0.925,
+    "prolonged_stop": 0.775,
+    "wandering": 0.85,
+    "slow_gait": 0.0
+   },
+   "wearable": {
+    "fall": 0.825,
+    "prolonged_stop": 0.325,
+    "wandering": 0.425,
+    "slow_gait": 0.0
+   }
+  },
+  "0.1": {
+   "shadow": {
+    "fall": 0.925,
+    "prolonged_stop": 0.775,
+    "wandering": 0.85,
+    "slow_gait": 0.0
+   },
+   "wearable": {
+    "fall": 0.7424999999999999,
+    "prolonged_stop": 0.29250000000000004,
+    "wandering": 0.3825,
+    "slow_gait": 0.0
+   }
+  },
+  "0.2": {
+   "shadow": {
+    "fall": 0.925,
+    "prolonged_stop": 0.775,
+    "wandering": 0.85,
+    "slow_gait": 0.0
+   },
+   "wearable": {
+    "fall": 0.66,
+    "prolonged_stop": 0.26,
+    "wandering": 0.34,
+    "slow_gait": 0.0
+   }
+  },
+  "0.3": {
+   "shadow": {
+    "fall": 0.925,
+    "prolonged_stop": 0.775,
+    "wandering": 0.85,
+    "slow_gait": 0.0
+   },
+   "wearable": {
+    "fall": 0.5774999999999999,
+    "prolonged_stop": 0.22749999999999998,
+    "wandering": 0.2975,
+    "slow_gait": 0.0
+   }
+  },
+  "0.5": {
+   "shadow": {
+    "fall": 0.925,
+    "prolonged_stop": 0.775,
+    "wandering": 0.85,
+    "slow_gait": 0.0
+   },
+   "wearable": {
+    "fall": 0.4125,
+    "prolonged_stop": 0.1625,
+    "wandering": 0.2125,
+    "slow_gait": 0.0
+   }
+  }
+ },
+ "seconds": 259.8047158718109
+}
