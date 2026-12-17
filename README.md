@@ -1,105 +1,100 @@
-# Wearable with IR uplink vs. shadow sensing
+# Final simulation — LatinIoT 2027
 
-`wearable_comparison.py` asks what is lost by avoiding wearables. It compares two ways of giving the edge controller the occupant's position:
-
-| | A) Wearable + IR uplink | B) Shadow sensing (paper) |
-|---|---|---|
-| Device on the occupant | LiFi user device | None |
-| What reaches the controller | Occupant (x, y) and device height, over an infrared uplink | Occupant (x, y), estimated by the infrastructure |
-| Position error | 5 cm (scenario table) | 5 cm (scenario table) |
-| When it is unavailable | Uplink blocked or outside the receiver field of view; device not worn or not charged | Assumed always available |
-
-The scenario (room, luminaire, occupant, body blocker, routine, events), the CNN–GRU predictor (`cnn_gru_aal.pt`), the seeds and the alert protocol are those of `monitoreo_aal.ipynb`, reused without changes. Every new parameter comes from a published reference.
+Simulation code for the paper *IoT-Enabled Device-Free Anomaly Detection Using Body-Induced Shadows in VLC Systems*: it generates Table III (event detection with the three position sources) and the data-link results.
 
 ## How to run
 
-From this folder, with the requirements of the notebook (`numpy`, `matplotlib`, `torch`):
-
 ```bash
-python wearable_comparison.py                 # full run, ~8 min on CPU
-python wearable_comparison.py --quick         # 10 episodes per test set, to check that it runs
-python wearable_comparison.py --retrain-stale # variant: model trained on stale reports (+~10 min)
+pip install numpy torch matplotlib
+cd simulacion_final
+python ejecutar.py            # full run
+python ejecutar.py --rapido   # check that everything runs (~1 min)
+python figuras.py             # diagnostic figures (after ejecutar.py)
 ```
 
-| Output | Content |
-|---|---|
-| `wearable_comparison_results.json` | All numbers and the parameters used |
-| `WEARABLE_COMPARISON_RESULTS.md` | Tables generated from the JSON |
-| `figuras/wearable_comparison.{pdf,png}` | Detection vs. time without the wearable |
+The first run takes ~25 min on a 2-core CPU:
 
-## Parameters and sources
-
-| Parameter | Value | Source |
+| Step | Time | Saved to |
 |---|---|---|
-| IR LED optical power | 440 mW | [C19], Table I (LED maximum optical power) |
-| IR LED half-power semi-angle | 60° | [C19], Table III |
-| Receiver field of view | 50° | [C19], Table III |
-| Concentrator refractive index | 1.5 | [C19], Table III |
-| Photodiode area | 7.1 mm² | [C19], Table I |
-| APD gain | 10 | [C19], Table I |
-| Photodiode responsivity (infrared) | 0.4 A/W | [C20], Table I |
-| Receiver position and orientation | At the AP, height 3 m, facing down | [C19]; the AP is the scenario luminaire at (2.5, 2.5, 3.0) m |
-| Noise | Thermal, 4k_BT/R_L over the bandwidth, T = 290 K, R_L = 50 Ω | [C19], Table III |
-| Bandwidth | 100 MHz | [C19], fixed-bandwidth case |
-| Target BER | 3.8 × 10⁻³ | [C19], Table I |
-| SNR threshold | 8.5 dB, from BER = Q(√SNR) for OOK | [KN04] |
-| Device height, standing | 1.25 m | [C19], Table III |
-| Device-to-user distance | 0.3 m, device facing the user | [C19], Table III and system model |
-| Device elevation angle, standing | Laplace, mean 29.78°, std 7.87° | [C19] |
-| Height rule threshold | 0.75 m, the sitting device height | [C19], Table III |
-| Height rule duration | 1 s, the score window W | Paper scenario table |
-| Position error | 5 cm | Paper scenario table |
-| Body blocker | Cylinder, r = 0.15 m, h = 1.6 m | Paper scenario table ([C19] uses h = 1.7 m) |
+| Shadow table (full physics on a 5 cm grid) | ~2 min | `tabla_sombra.npz` |
+| Localization MLP $f_{loc}$ | ~1 min | `floc.pt` |
+| CNN–GRU with the terminal position | ~8 min | `cnn_gru_terminal.pt` |
+| CNN–GRU with the shadow-estimated position | ~8 min | `cnn_gru_sombra.pt` |
+| Scores, alerts and link | ~5 min | — |
 
-**Not a parameter:** the fraction of time without the wearable is swept from 0 to 50%. No published wear-time figure was found. Fleming and Brayne [FB08] report that call alarms were widely available but not used in most falls that led to a long lie.
+Subsequent runs reuse these files. Delete them to recompute.
 
-## Model
+**Outputs:** `resultados_final.json` (all the numbers) and `RESULTADOS.md` (Table III, comparison with the first version of the paper, all detectors and the link).
 
-### IR uplink
+## Results
 
-The device transmits from its front face toward the receiver of the LiFi access point. The channel uses the same Lambertian line-of-sight gain, concentrator and body-blockage model as `ris_vlc.py`, with the parameters above. The APD gain multiplies the photocurrent, so it enters as R·G.
+Detector: CNN–GRU residual + immobility rule, detection within 10 s (40 episodes per event). Full details in [`RESULTADOS.md`](RESULTADOS.md).
 
-A report is received when the SNR reaches the threshold. Otherwise the controller keeps the last report. During and after a fall, the device follows the terminal fall model of the paper code (`sim_aal.py`).
+| Case / source | Err. 1 s | FA/h | Fall | Stop | Wand. | Slow |
+|---|---|---|---|---|---|---|
+| 1: terminal, baseline | 8.8 cm | 0.7 | 80% | 98% | 50% | 0% |
+| 1: terminal + IR | 7.0 cm | 0.7 | 25% | 82% | 15% | 0% |
+| 2: device-free | 5.9 cm | 0.7 | 100% | 100% | 92% | 0% |
 
-### Alert
+- Shadow-based localization error: 1.3 cm.
+- IR link: no report 54.3% of the time; detectors suspended 73.1% of the time. Without suspension, τ rises to 0.89 m and no event is detected.
+- Fall detection delay (median): 4.8 s with the exact terminal; 0.4 s device-free.
+- Data link, normal movement: 9.77 bits/s/Hz device-free and 10.14 bits/s/Hz with the exact terminal position. After a fall: 0.87 bits/s/Hz device-free.
 
-- **Wearable residual:** the CNN–GRU residual on the reported positions. It is suspended until the samples the score uses (L + H + W = 3 s) are all fresh reports, because held reports followed by a jump look like anomalies. The unmasked version is also reported, to show this effect.
-- **Height rule:** an alert when the reported device height stays below the sitting device height for one score window. Only the wearable allows it.
-- **Combined wearable detector:** an alert when either the residual or the height rule exceeds its threshold.
-- **Thresholds:** calibrated on the same hour of normal motion as in the paper.
-- **Wearable absence:** a fraction p of the time without the wearable gives no reports, so detection scales by (1 − p).
+![Shadow sensing](figuras/sensado_sombra.png)
 
-### Why the wearable uses the paper model
+## Files
 
-With fresh reports, the device delivers the occupant's position with the same 5 cm error as shadow sensing, so a model trained only on fresh reports is the paper model. Training instead on the reports held during outages (`--retrain-stale`) teaches the model that abrupt stops are normal, because an outage looks like one.
+| File | Contents |
+|---|---|
+| `ris_vlc.py` | VLC channel model + mirror-based IRS. **Unchanged** from `monitoreo_aal/`. |
+| `sim_final.py` | Occupant routine, events (fall, stop, wandering, slow gait) and terminal pose. |
+| `sombra.py` | Shadow sensing: first-order reflection, 9 ceiling photodiodes, $\Delta P$ table. |
+| `fuentes.py` | The three sources of $\tilde{\mathbf p}_t$ (eq. 6): exact terminal, terminal + IR link, shadow + $f_{loc}$. |
+| `modelo_final.py` | CNN–GRU (60,492 parameters), residual $r_t$, score $s_t$, baseline detectors. |
+| `evaluacion_final.py` | Thresholds, false alarms/h, 10 s detection, prediction error and link. |
+| `ejecutar.py` | Runs everything and writes the results. |
+| `figuras.py` | Diagnostic figures in `figuras/`. |
 
-## Results (40 test episodes per set)
+## What it simulates
 
-| Detection within 10 s | False alarms/h | Fall | Prolonged stop | Wandering |
-|---|---|---|---|---|
-| Shadow + CNN–GRU (paper) | 2.0 | 92% | 78% | 85% |
-| Wearable combined, always worn | 0.7 | 82% | 32% | 42% |
-| Wearable combined, worn 90% of the time | 0.7 | 74% | 29% | 38% |
-| Wearable combined, worn 70% of the time | 0.7 | 58% | 23% | 30% |
+**Scenario (Table II).** 5×5×3 m room, 20 W LED at the center of the ceiling, 100-mirror panel (2×1 m) on the x = 0 wall, actuators with ±80° range and 120°/s speed. 90 s episodes with decisions every 100 ms.
 
-Slow gait is not detected by any method within the 1 s window.
+**Occupant.** Walks between five usual locations at 0.55–0.75 m/s and turns at no more than 156.75°/s [18]. Modeled as a cylinder 0.15 m in radius and 1.6 m tall. In a fall, the cylinder moves 0.5–0.8 m and drops to 0.35 m.
 
-With a single access-point receiver, a 50° field of view and a device that faces its user, the IR uplink delivered no report 55% of the time under normal motion. Outages lasted 3.0 s on average and 15.3 s at most. When a report was received, its median SNR was 24.2 dB, so the outages come from blockage and geometry, not from the power budget.
+**Terminal.** Held 0.3 m in front of the body at a height of 1.25 m, with Laplace-distributed elevation (29.78°, 7.87°) [14]. Since it follows the body's orientation, it traces an arc around the body when turning. In a fall it ends up on the floor (0.2 m), tilted 60–90°.
 
-The residual was therefore suspended 74% of the time. The wearable caught most falls through its height, but missed most prolonged stops and wandering episodes, even when always worn.
+**Position sources (eq. 6).**
+1. *Terminal, baseline:* exact (x, y) position of the terminal.
+2. *Terminal + IR:* the terminal reports its position over an IR link to the receiver next to the luminaire (Table II). If the SNR falls below 8.5 dB, the controller keeps the last report, and the detectors are suspended until there are fresh reports across their whole window (L + F + W = 3 s).
+3. *Device-free:* $\Delta\mathbf P_t = \mathbf P_0 - \mathbf P_t$ at the 9 ceiling photodiodes and $\tilde{\mathbf p}_t = f_{loc}(\Delta\mathbf P_t)$.
 
-**Conclusion.** With link parameters taken from the IR LiFi uplink literature, shadow sensing detected more events of every type than a wearable that reports its position over an IR uplink, even with the wearable always worn and charged. The gap widens with the time the wearable is not worn.
+**Shadow sensing (`sombra.py`).** First-order diffuse reflection LED → surface → photodiode [13], [16], with floor (ρ = 0.45), walls (0.8), hair (cylinder top, 0.6) and shirt (cylinder side, 0.3). The body blocks LED → surface and surface → photodiode paths, and adds its own surfaces. The photodiodes (1 cm², 85° FOV, n = 1.5, 1 A/W) sit on a 3×3 ceiling grid; the eight outer ones are tilted 10° toward the nearest wall. Shot + thermal noise at 5 Hz. $f_{loc}$ is an MLP (256–128–64) trained on the fingerprints of 49×49 positions (0.1 m step).
+
+**Prediction and alerting.** One CNN–GRU per source (the terminal + IR source uses the terminal model, trained on fresh reports), trained on 160 normal episodes and validated on 40. The threshold τ is the maximum score over 1 h of normal history (40 episodes). An alert fires if $s_t \ge \tau$ or if the immobility rule reaches 3 s. Each test set has 40 episodes per event.
+
+**Link.** Rate from the IM/DD bound $C = \tfrac12\log_2(1 + \tfrac{e}{2\pi}\gamma)$. The mirrors point at:
+- *ideal:* the exact terminal position at t+1;
+- *device-free:* $\hat D_{t+1} = [\hat{\mathbf p}_{t+1|t} + d_T\hat{\mathbf u}_{t+1};\ h_T]$;
+- *terminal:* the predicted terminal position at $h_T$.
+
+## Modeling decisions not specified in the paper
+
+| Topic | Decision |
+|---|---|
+| Photodiode placement | Centers of a 3×3 grid (0.83, 2.5, 4.17 m); the central one at (2.6, 2.5), next to the luminaire. The corner ones are tilted toward the corner. |
+| Discretization | 5 cm floor and wall elements; $\Delta P$ table every 5 cm for the standing and fallen body, with bilinear interpolation. Fall frames are computed with the full physics. |
+| Photodiode noise | Shot + thermal with T = 290 K and R_L = 50 Ω (those of the IR receiver). Negligible compared with the change produced by the body. |
+| Occupant vs. calibration | The occupant has the same dimensions and reflectances as the body used to calibrate the fingerprints. This is the optimistic case: the localization error is only that of the MLP. |
+| CNN–GRU learning target | Displacement of the true position of whatever the source tracks (terminal or body), as in `monitoreo_aal/`. |
+| IR reports | Exact terminal position when a report arrives; with no report, the last one is held. |
+| Immobility rule with IR | The count resets if any report is missing within its 1.5 s window. |
+| Err. 1 s | Error of the 1 s prediction relative to the source's true position, on the normal test episodes. With IR, only predictions made with a window of fresh reports. |
+| Terminal elevation | Drawn at each interval, as in `wearable-comparison/`. |
 
 ## Limitations
 
-- **Single receiver:** the uplink uses a single receiver at the access point, as in [C19]. Several receivers or angle-diversity receivers would reduce the outages, but the references do not give values for that layout.
-- **Elevation angle:** it is drawn independently at each 100 ms interval from the standing distribution of [C19], which was measured for static users.
-- **Sensing:** neither the shadow-sensing mechanism nor the device's self-positioning is simulated. Both are represented as the true position plus 5 cm of noise.
-- **Downlink:** the downlink is not compared. The wearable of [C19] (1.25 m, 0.3 m) and the terminal of the paper scenario (0.85 m, 0.2 m) are different devices, and comparing them would need values that the references do not give.
-
-## References
-
-- [C19] C. Chen, D. A. Basnayaka, A. A. Purwita, X. Wu, and H. Haas, "Physical layer performance evaluation of wireless infrared-based LiFi uplink," arXiv:1904.13163, 2019. Extended as "Wireless infrared-based LiFi uplink transmission with link blockage and random device orientation," *IEEE Trans. Commun.*, vol. 69, no. 2, pp. 1175–1188, 2021.
-- [C20] C. Chen, S. Fu, X. Jian, M. Liu, X. Deng, and Z. Ding, "NOMA for energy-efficient LiFi-enabled bidirectional IoT communication," arXiv:2005.10104, 2020.
-- [KN04] T. Komine and M. Nakagawa, "Fundamental analysis for visible-light communication system using LED lights," *IEEE Trans. Consum. Electron.*, vol. 50, no. 1, pp. 100–107, 2004.
-- [FB08] J. Fleming and C. Brayne, "Inability to get up after falling, subsequent time on floor, and summoning help: prospective cohort study in people over 90," *BMJ*, vol. 337, a2227, 2008.
+- The routine, events and sensing are synthetic. The fall is kinematic: a cylinder dropping from 1.6 to 0.35 m. As a result, with the occupant on the floor the shadow nearly disappears and the estimate jumps.
+- The occupant is identical to the calibration body and the noise is negligible, so the localization error is optimistic. With clothing or a body size different from the calibration, the error rises to several centimeters.
+- Channel uses the assumptions of `ris_vlc.py`: first-order specular reflection, no mirror-to-mirror shadowing and no blockage of the reflected path.
+- A single training seed per model.
