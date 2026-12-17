@@ -4,7 +4,7 @@
 
 ```bash
 pip install numpy torch matplotlib
-cd simulacion_final
+cd final_simulation
 python ejecutar.py            # full run
 python ejecutar.py --rapido   # check that everything runs (~1 min)
 python figuras.py             # diagnostic figures (after ejecutar.py)
@@ -22,11 +22,11 @@ The first run takes ~25 min on a 2-core CPU:
 
 Subsequent runs reuse these files. Delete them to recompute.
 
-**Outputs:** `resultados_final.json` (all the numbers) and `RESULTADOS.md` (Table III, comparison with the first version of the paper, all detectors and the link).
+**Outputs:** `resultados_final.json` (all the numbers) and `RESULTS.md` (Table III, comparison with the first version of the paper, all detectors and the link).
 
 ## Results
 
-Detector: CNN–GRU residual + immobility rule, detection within 10 s (40 episodes per event). Full details in [`RESULTADOS.md`](RESULTADOS.md).
+Detector: CNN–GRU residual + immobility rule, detection within 10 s (40 episodes per event). Full details in [`RESULTS.md`](RESULTS.md).
 
 | Case / source | Err. 1 s | FA/h | Fall | Stop | Wand. | Slow |
 |---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Detector: CNN–GRU residual + immobility rule, detection within 10 s (40 episod
 
 | File | Contents |
 |---|---|
-| `ris_vlc.py` | VLC channel model + mirror-based IRS. **Unchanged** from `monitoreo_aal/`. |
+| `ris_vlc.py` | VLC channel model + mirror-based IRS. **Unchanged** from `old_results/`. |
 | `sim_final.py` | Occupant routine, events (fall, stop, wandering, slow gait) and terminal pose. |
 | `sombra.py` | Shadow sensing: first-order reflection, 9 ceiling photodiodes, $\Delta P$ table. |
 | `fuentes.py` | The three sources of $\tilde{\mathbf p}_t$ (eq. 6): exact terminal, terminal + IR link, shadow + $f_{loc}$. |
@@ -75,20 +75,6 @@ Detector: CNN–GRU residual + immobility rule, detection within 10 s (40 episod
 - *ideal:* the exact terminal position at t+1;
 - *device-free:* $\hat D_{t+1} = [\hat{\mathbf p}_{t+1|t} + d_T\hat{\mathbf u}_{t+1};\ h_T]$;
 - *terminal:* the predicted terminal position at $h_T$.
-
-## Modeling decisions not specified in the paper
-
-| Topic | Decision |
-|---|---|
-| Photodiode placement | Centers of a 3×3 grid (0.83, 2.5, 4.17 m); the central one at (2.6, 2.5), next to the luminaire. The corner ones are tilted toward the corner. |
-| Discretization | 5 cm floor and wall elements; $\Delta P$ table every 5 cm for the standing and fallen body, with bilinear interpolation. Fall frames are computed with the full physics. |
-| Photodiode noise | Shot + thermal with T = 290 K and R_L = 50 Ω (those of the IR receiver). Negligible compared with the change produced by the body. |
-| Occupant vs. calibration | The occupant has the same dimensions and reflectances as the body used to calibrate the fingerprints. This is the optimistic case: the localization error is only that of the MLP. |
-| CNN–GRU learning target | Displacement of the true position of whatever the source tracks (terminal or body), as in `monitoreo_aal/`. |
-| IR reports | Exact terminal position when a report arrives; with no report, the last one is held. |
-| Immobility rule with IR | The count resets if any report is missing within its 1.5 s window. |
-| Err. 1 s | Error of the 1 s prediction relative to the source's true position, on the normal test episodes. With IR, only predictions made with a window of fresh reports. |
-| Terminal elevation | Drawn at each interval, as in `wearable-comparison/`. |
 
 ## Limitations
 

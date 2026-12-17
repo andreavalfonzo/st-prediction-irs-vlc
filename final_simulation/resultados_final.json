@@ -1,0 +1,539 @@
+{
+ "parametros_modelo": 60492,
+ "episodios": {
+  "train": 160,
+  "val": 40,
+  "calibracion": 40,
+  "test_normal": 40,
+  "test_anomalia": 40
+ },
+ "alerta": {
+  "terminal": {
+   "cnn_gru": {
+    "umbral": 0.45238741510699904,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.5,
+     "retardo_mediano_s": 3.25,
+     "retardo_max_s": 9.0
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "cv": {
+    "umbral": 0.5618155197599394,
+    "falsas_por_hora": 0.32650692013277927,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.575,
+     "retardo_mediano_s": 5.2,
+     "retardo_max_s": 9.0
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "reactivo": {
+    "umbral": 0.5640834690561102,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.025,
+     "retardo_mediano_s": 5.1000000000000005,
+     "retardo_max_s": 5.1000000000000005
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "regla": {
+    "umbral": 3.0,
+    "falsas_por_hora": 0.0,
+    "caida": {
+     "deteccion": 0.8,
+     "retardo_mediano_s": 4.800000000000001,
+     "retardo_max_s": 4.800000000000001
+    },
+    "detencion": {
+     "deteccion": 0.975,
+     "retardo_mediano_s": 4.3,
+     "retardo_max_s": 4.5
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "combinado": {
+    "umbral": 1.0,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.8,
+     "retardo_mediano_s": 4.800000000000001,
+     "retardo_max_s": 4.800000000000001
+    },
+    "detencion": {
+     "deteccion": 0.975,
+     "retardo_mediano_s": 4.3,
+     "retardo_max_s": 4.5
+    },
+    "deambulacion": {
+     "deteccion": 0.5,
+     "retardo_mediano_s": 3.25,
+     "retardo_max_s": 9.0
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   }
+  },
+  "terminal_ir": {
+   "cnn_gru": {
+    "umbral": 0.45238741510699904,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.15,
+     "retardo_mediano_s": 2.4,
+     "retardo_max_s": 7.5
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "cv": {
+    "umbral": 0.5618155197599394,
+    "falsas_por_hora": 0.32650692013277927,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.125,
+     "retardo_mediano_s": 3.0,
+     "retardo_max_s": 7.4
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "reactivo": {
+    "umbral": 0.5640834690561102,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "regla": {
+    "umbral": 3.0,
+    "falsas_por_hora": 0.0,
+    "caida": {
+     "deteccion": 0.25,
+     "retardo_mediano_s": 4.800000000000001,
+     "retardo_max_s": 4.800000000000001
+    },
+    "detencion": {
+     "deteccion": 0.825,
+     "retardo_mediano_s": 4.3,
+     "retardo_max_s": 7.7
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "combinado": {
+    "umbral": 1.0,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 0.25,
+     "retardo_mediano_s": 4.800000000000001,
+     "retardo_max_s": 4.800000000000001
+    },
+    "detencion": {
+     "deteccion": 0.825,
+     "retardo_mediano_s": 4.3,
+     "retardo_max_s": 7.7
+    },
+    "deambulacion": {
+     "deteccion": 0.15,
+     "retardo_mediano_s": 2.4,
+     "retardo_max_s": 7.5
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "cnn_gru_sin_suspension": {
+    "umbral": 0.8888610069416879,
+    "falsas_por_hora": 0.32650692013277927,
+    "caida": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   }
+  },
+  "sombra": {
+   "cnn_gru": {
+    "umbral": 0.18223143572152406,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 0.4,
+     "retardo_max_s": 0.6000000000000001
+    },
+    "detencion": {
+     "deteccion": 0.875,
+     "retardo_mediano_s": 1.2000000000000002,
+     "retardo_max_s": 1.4000000000000001
+    },
+    "deambulacion": {
+     "deteccion": 0.925,
+     "retardo_mediano_s": 2.9000000000000004,
+     "retardo_max_s": 9.600000000000001
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "cv": {
+    "umbral": 0.2519450978634122,
+    "falsas_por_hora": 0.32650692013277927,
+    "caida": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 0.4,
+     "retardo_max_s": 0.6000000000000001
+    },
+    "detencion": {
+     "deteccion": 0.025,
+     "retardo_mediano_s": 1.5,
+     "retardo_max_s": 1.5
+    },
+    "deambulacion": {
+     "deteccion": 0.675,
+     "retardo_mediano_s": 4.5,
+     "retardo_max_s": 9.9
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "reactivo": {
+    "umbral": 0.4723283297105275,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 0.6000000000000001,
+     "retardo_max_s": 1.2000000000000002
+    },
+    "detencion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "regla": {
+    "umbral": 3.0,
+    "falsas_por_hora": 0.0,
+    "caida": {
+     "deteccion": 0.85,
+     "retardo_mediano_s": 5.0,
+     "retardo_max_s": 5.1000000000000005
+    },
+    "detencion": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 4.3,
+     "retardo_max_s": 4.5
+    },
+    "deambulacion": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   },
+   "combinado": {
+    "umbral": 1.0,
+    "falsas_por_hora": 0.6530138402655585,
+    "caida": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 0.4,
+     "retardo_max_s": 0.6000000000000001
+    },
+    "detencion": {
+     "deteccion": 1.0,
+     "retardo_mediano_s": 1.2000000000000002,
+     "retardo_max_s": 4.3
+    },
+    "deambulacion": {
+     "deteccion": 0.925,
+     "retardo_mediano_s": 2.9000000000000004,
+     "retardo_max_s": 9.600000000000001
+    },
+    "marcha_lenta": {
+     "deteccion": 0.0,
+     "retardo_mediano_s": null,
+     "retardo_max_s": null
+    }
+   }
+  }
+ },
+ "extra": {
+  "terminal": {
+   "err_1s_cm": 8.830858201674396
+  },
+  "terminal_ir": {
+   "err_1s_cm": 7.030691363834131,
+   "sin_reporte_pct": 54.266666666666666,
+   "suspendido_pct": 73.09722222222223,
+   "tau_sin_suspension_m": 0.8888610069416879
+  },
+  "sombra": {
+   "err_1s_cm": 5.897228180879165,
+   "error_localizacion_cm": 1.2932043942820823
+  }
+ },
+ "enlace": {
+  "normal": {
+   "ideal": {
+    "tasa": 10.141765575825048,
+    "indisponibilidad_pct": 5.730944254835039
+   },
+   "sin_dispositivo": {
+    "tasa": 9.772968152459166,
+    "indisponibilidad_pct": 7.161547212741752
+   },
+   "terminal": {
+    "tasa": 10.076137810993393,
+    "indisponibilidad_pct": 5.847554038680318
+   }
+  },
+  "caida": {
+   "ideal": {
+    "tasa": 5.523190310306692,
+    "indisponibilidad_pct": 46.8032137603259
+   },
+   "sin_dispositivo": {
+    "tasa": 0.8748178477754035,
+    "indisponibilidad_pct": 89.99660518275434
+   },
+   "terminal": {
+    "tasa": 0.8719601394239013,
+    "indisponibilidad_pct": 90.03055335521104
+   }
+  },
+  "detencion": {
+   "ideal": {
+    "tasa": 10.017315169157943,
+    "indisponibilidad_pct": 4.57760204934009
+   },
+   "sin_dispositivo": {
+    "tasa": 9.800487500908185,
+    "indisponibilidad_pct": 4.588739767221696
+   },
+   "terminal": {
+    "tasa": 9.955533186433252,
+    "indisponibilidad_pct": 4.57760204934009
+   }
+  },
+  "deambulacion": {
+   "ideal": {
+    "tasa": 9.602546103022753,
+    "indisponibilidad_pct": 10.875347242744843
+   },
+   "sin_dispositivo": {
+    "tasa": 8.41922774408864,
+    "indisponibilidad_pct": 15.846090194455936
+   },
+   "terminal": {
+    "tasa": 9.401922769691646,
+    "indisponibilidad_pct": 10.999468053667474
+   }
+  },
+  "marcha_lenta": {
+   "ideal": {
+    "tasa": 10.312609238429394,
+    "indisponibilidad_pct": 5.454438703616722
+   },
+   "sin_dispositivo": {
+    "tasa": 10.039273116440324,
+    "indisponibilidad_pct": 6.123767026773133
+   },
+   "terminal": {
+    "tasa": 10.245992251744163,
+    "indisponibilidad_pct": 5.595349929544387
+   }
+  }
+ },
+ "entrenamiento": {
+  "terminal": {
+   "segundos": 433.449595451355,
+   "n_train": 35360,
+   "error_val_final_cm": 8.820007741451263
+  },
+  "sombra": {
+   "segundos": 430.02730989456177,
+   "n_train": 35360,
+   "error_val_final_cm": 5.767964571714401
+  }
+ },
+ "paper": {
+  "terminal": {
+   "err_1s_cm": 8.2,
+   "fa_h": 1.3,
+   "caida": 78,
+   "detencion": 100,
+   "deambulacion": 70,
+   "marcha_lenta": 0,
+   "retardo_caida_s": 4.8
+  },
+  "terminal_ir": {
+   "err_1s_cm": 7.5,
+   "fa_h": 1.3,
+   "caida": 35,
+   "detencion": 95,
+   "deambulacion": 35,
+   "marcha_lenta": 0,
+   "sin_reporte_pct": 55.5,
+   "suspendido_pct": 74.5,
+   "tau_sin_suspension_m": 1.31
+  },
+  "sombra": {
+   "err_1s_cm": 8.8,
+   "fa_h": 0.7,
+   "caida": 100,
+   "detencion": 100,
+   "deambulacion": 48,
+   "marcha_lenta": 0,
+   "error_localizacion_cm": 7.1,
+   "retardo_caida_s": 0.5
+  },
+  "enlace": {
+   "sin_dispositivo_normal": 7.87,
+   "ideal_normal": 9.99,
+   "sin_dispositivo_caida": 1.13
+  }
+ },
+ "segundos": 539.426566362381
+}
