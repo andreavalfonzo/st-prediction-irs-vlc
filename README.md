@@ -1,6 +1,4 @@
-# Final simulation — LatinIoT 2027
-
-Simulation code for the paper *IoT-Enabled Device-Free Anomaly Detection Using Body-Induced Shadows in VLC Systems*: it generates Table III (event detection with the three position sources) and the data-link results.
+# Simulation code for IoT-Enabled Device-Free Anomaly Detection Using Body-Induced Shadows in VLC Systems
 
 ## How to run
 
