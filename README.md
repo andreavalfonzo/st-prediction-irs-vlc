@@ -1,5 +1,4 @@
-# Simulation code for IoT-Enabled Device-Free Anomaly Detection Using Body-Induced Shadows in VLC Systems
-
+# Simulation code for IoT-Enabled Device-Free Anomaly Detection Using Body-Induced Shadows
 ## How to run
 
 ```bash
